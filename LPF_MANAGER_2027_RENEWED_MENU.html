@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-accent="celeste" data-density="compact" data-contrast="normal" data-motion="full" data-font-scale="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="LPF Manager 2027 Renewed — Fase 1: interfaz y menú. Proyecto local sin datos deportivos.">
+  <title>LPF Manager 2027 Renewed — Fase 1</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/views.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- CAPA A — Barra global -->
+    <header class="topbar" id="topbar" role="banner">
+      <button class="brand" id="brand" type="button" aria-label="LPF Manager 2027 Renewed — Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 36" fill="none">
+            <path d="M16 1.5 30 6.5v10.7c0 8.1-5.5 13.8-14 17.8C7.5 31 2 25.3 2 17.2V6.5z" fill="#0e141b" stroke="#64b5e6" stroke-width="1.4"/>
+            <path d="M16 3.8 27.8 8v9.2c0 6.9-4.6 11.9-11.8 15.3C8.8 29.1 4.2 24.1 4.2 17.2V8z" fill="url(#crestGrad)"/>
+            <path d="M16 2v31" stroke="rgba(255,255,255,.18)" stroke-width="0.7"/>
+            <path d="M5 10.5h22" stroke="rgba(255,255,255,.18)" stroke-width="0.7"/>
+            <text x="16" y="21.8" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="800" fill="#071018" letter-spacing=".3">LPF</text>
+            <path d="m16 27.2.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="#d7b26a"/>
+            <defs>
+              <linearGradient id="crestGrad" x1="7" y1="4" x2="26" y2="33" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8fd0f2"/>
+                <stop offset=".52" stop-color="#64b5e6"/>
+                <stop offset="1" stop-color="#2f7fa8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>LPF MANAGER</strong>
+          <em>2027 <i>RENEWED</i></em>
+        </span>
+      </button>
+
+      <nav class="mainnav" id="mainnav" aria-label="Navegación principal"></nav>
+      <div class="topbar-spacer"></div>
+
+      <div class="topbar-right" id="topbar-right">
+        <button class="search-trigger" id="search-trigger" type="button" title="Buscar en toda la interfaz ( / )" aria-label="Abrir buscador global">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="st-label">Buscar</span>
+          <span class="kbd">/</span>
+        </button>
+
+        <button class="icon-btn" id="help-trigger" type="button" title="Ayuda y atajos (F1)" aria-label="Ayuda">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5.1.7c0 1.8-2.6 2.1-2.6 3.8"/><path d="M12 17.2h.01"/></svg>
+        </button>
+
+        <button class="icon-btn" id="notif-trigger" type="button" title="Notificaciones (Mayús+N)" aria-label="Notificaciones" aria-expanded="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20h4"/></svg>
+          <span class="badge is-zero" id="notif-badge">0</span>
+        </button>
+
+        <div class="manager-wrap">
+          <button class="manager-chip" id="manager-trigger" type="button" aria-haspopup="menu" aria-expanded="false" title="Menú del entrenador">
+            <span class="avatar" id="manager-avatar">HM</span>
+            <span class="manager-meta">
+              <b id="manager-name">Héctor Malbrán</b>
+              <span id="manager-role">Entrenador</span>
+            </span>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <button class="btn-continue" id="continue-btn" type="button" title="La simulación se habilita en una fase posterior">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span>Continuar</span>
+          <span class="phase-mini">F3</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CAPA B — Navegación secundaria -->
+    <nav class="subnav" id="subnav" aria-label="Navegación secundaria">
+      <span class="subnav-cat" id="subnav-cat"></span>
+      <div class="subnav-items" id="subnav-items"></div>
+      <div class="subnav-right" id="subnav-right"></div>
+    </nav>
+
+    <!-- CAPAS C/D/E — Encabezado contextual, barra de controles y contenido -->
+    <main class="screen" id="screen">
+      <header class="screen-head" id="screen-head"></header>
+      <div class="screen-toolbar is-empty" id="screen-toolbar"></div>
+      <div class="screen-body" id="screen-body"></div>
+    </main>
+
+    <!-- Barra de estado -->
+    <footer class="statusbar" id="statusbar" role="contentinfo"></footer>
+  </div>
+
+  <div class="toast-host" id="toast-host" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-root"></div>
+  <div id="overlay-root"></div>
+  <div id="ctx-menu" class="ctx-menu" hidden></div>
+
+  <noscript>
+    <div style="position:fixed;inset:0;display:grid;place-items:center;background:#080b0f;color:#e9eff7;font:14px Segoe UI,sans-serif;padding:30px;text-align:center;">
+      LPF Manager 2027 Renewed necesita JavaScript habilitado para funcionar. No requiere conexión a internet ni servidores externos.
+    </div>
+  </noscript>
+
+  <!-- Núcleo: utilidades, iconos, estado, componentes y overlays -->
+  <script src="assets/js/core.js"></script>
+  <!-- Vistas y acciones de cada sección -->
+  <script src="assets/js/views.js"></script>
+  <!-- Router, barra superior, búsqueda y arranque -->
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

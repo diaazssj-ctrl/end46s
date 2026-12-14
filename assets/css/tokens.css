@@ -1,0 +1,230 @@
+/* ============================================================
+   LPF MANAGER 2027 RENEWED — TOKENS DE DISEÑO
+   Identidad independiente "Renewed": grafito profundo, celeste,
+   oro y verde de acción. Sin dependencias externas.
+   ============================================================ */
+
+:root {
+  /* Superficies */
+  --bg-app: #080b0f;
+  --bg-0: #0b0f14;
+  --bg-1: #0f141b;
+  --bg-2: #141a22;
+  --bg-3: #1a212b;
+  --bg-4: #222b36;
+  --bg-5: #2b3644;
+  --bg-elev: #18202a;
+
+  /* Bordes */
+  --line: #232d39;
+  --line-soft: #1b242e;
+  --line-strong: #344150;
+  --line-accent: rgba(100, 181, 230, 0.42);
+
+  /* Texto */
+  --tx-1: #e9eff7;
+  --tx-2: #a4b2c4;
+  --tx-3: #718095;
+  --tx-4: #526073;
+  --tx-inv: #061018;
+
+  /* Acento principal — celeste LPF */
+  --accent: #64b5e6;
+  --accent-2: #3f8fbe;
+  --accent-3: #8fd0f2;
+  --accent-soft: rgba(100, 181, 230, 0.13);
+  --accent-soft-2: rgba(100, 181, 230, 0.07);
+  --accent-line: rgba(100, 181, 230, 0.42);
+  --accent-glow: rgba(100, 181, 230, 0.22);
+
+  /* Oro / logros */
+  --gold: #d7b26a;
+  --gold-2: #b8914a;
+  --gold-soft: rgba(215, 178, 106, 0.14);
+
+  /* Estados */
+  --ok: #4fc08a;
+  --ok-2: #3aa574;
+  --ok-soft: rgba(79, 192, 138, 0.14);
+  --warn: #e3a94a;
+  --warn-soft: rgba(227, 169, 74, 0.14);
+  --bad: #e2685f;
+  --bad-soft: rgba(226, 104, 95, 0.14);
+  --info: #6aa9d6;
+  --info-soft: rgba(106, 169, 214, 0.14);
+
+  /* Acción principal */
+  --cta: #4fc08a;
+  --cta-hover: #65d59e;
+  --cta-text: #06140d;
+  --cta-soft: rgba(79, 192, 138, 0.16);
+
+  /* Tipografía */
+  --font: "Segoe UI", "Inter", "Roboto", system-ui, -apple-system, sans-serif;
+  --font-num: "Cascadia Mono", "SF Mono", "Consolas", "Roboto Mono", ui-monospace, monospace;
+  --fs-9: 9px;
+  --fs-10: 10px;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-21: 21px;
+
+  /* Espaciado */
+  --sp-1: 2px;
+  --sp-2: 4px;
+  --sp-3: 6px;
+  --sp-4: 8px;
+  --sp-5: 12px;
+  --sp-6: 16px;
+  --sp-7: 22px;
+  --sp-8: 30px;
+
+  /* Métricas de escritorio */
+  --topbar-h: 52px;
+  --subnav-h: 35px;
+  --status-h: 24px;
+  --row-h: 27px;
+  --row-h-compact: 23px;
+  --toolbar-h: 36px;
+  --head-h: 54px;
+  --radius: 3px;
+  --radius-lg: 6px;
+
+  /* Sombras y capas */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.62);
+  --z-sticky: 20;
+  --z-dropdown: 800;
+  --z-panel: 900;
+  --z-overlay: 1000;
+  --z-modal: 1100;
+  --z-toast: 1200;
+
+  --toast-duration: 3400ms;
+}
+
+/* --- Acentos alternativos --- */
+[data-accent="gold"] {
+  --accent: #d7b26a;
+  --accent-2: #b8914a;
+  --accent-3: #efd39a;
+  --accent-soft: rgba(215, 178, 106, 0.14);
+  --accent-soft-2: rgba(215, 178, 106, 0.07);
+  --accent-line: rgba(215, 178, 106, 0.44);
+  --accent-glow: rgba(215, 178, 106, 0.24);
+}
+[data-accent="mint"] {
+  --accent: #5fd0b0;
+  --accent-2: #3ca88b;
+  --accent-3: #93e5ce;
+  --accent-soft: rgba(95, 208, 176, 0.13);
+  --accent-soft-2: rgba(95, 208, 176, 0.07);
+  --accent-line: rgba(95, 208, 176, 0.42);
+  --accent-glow: rgba(95, 208, 176, 0.22);
+}
+[data-accent="rose"] {
+  --accent: #e08aa2;
+  --accent-2: #b96680;
+  --accent-3: #f0b5c4;
+  --accent-soft: rgba(224, 138, 162, 0.13);
+  --accent-soft-2: rgba(224, 138, 162, 0.07);
+  --accent-line: rgba(224, 138, 162, 0.42);
+  --accent-glow: rgba(224, 138, 162, 0.22);
+}
+
+/* --- Densidad --- */
+[data-density="standard"] {
+  --topbar-h: 56px;
+  --subnav-h: 38px;
+  --row-h: 31px;
+  --row-h-compact: 27px;
+  --toolbar-h: 40px;
+  --head-h: 58px;
+  --fs-9: 10px;
+  --fs-10: 11px;
+  --fs-11: 12px;
+  --fs-12: 13px;
+  --fs-13: 14px;
+  --fs-14: 15px;
+}
+[data-density="wide"] {
+  --topbar-h: 60px;
+  --subnav-h: 40px;
+  --row-h: 35px;
+  --row-h-compact: 30px;
+  --toolbar-h: 44px;
+  --head-h: 64px;
+  --fs-9: 10px;
+  --fs-10: 11px;
+  --fs-11: 12px;
+  --fs-12: 13px;
+  --fs-13: 14px;
+  --fs-14: 16px;
+}
+
+/* --- Escala de texto accesible --- */
+[data-font-scale="large"] {
+  --fs-9: 10px;
+  --fs-10: 11px;
+  --fs-11: 12px;
+  --fs-12: 13px;
+  --fs-13: 14px;
+  --fs-14: 15px;
+  --fs-16: 17px;
+  --fs-18: 19px;
+  --fs-21: 23px;
+  --row-h: 29px;
+  --row-h-compact: 25px;
+}
+
+/* --- Alto contraste --- */
+[data-contrast="high"] {
+  --bg-app: #000000;
+  --bg-0: #050607;
+  --bg-1: #090b0e;
+  --bg-2: #0e1116;
+  --bg-3: #151a21;
+  --bg-4: #202832;
+  --bg-5: #2c3745;
+  --line: #39434f;
+  --line-soft: #2a333d;
+  --line-strong: #566372;
+  --tx-1: #ffffff;
+  --tx-2: #d2dae4;
+  --tx-3: #a3afbd;
+  --tx-4: #7c8998;
+}
+
+/* --- Preferencias visuales --- */
+[data-phase-badges="off"] .sub-phase,
+[data-phase-badges="off"] .phase-badge {
+  display: none;
+}
+[data-tooltips="off"] .hint-line,
+[data-tooltips="off"] .panel-note {
+  display: none;
+}
+
+/* --- Movimiento reducido --- */
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
